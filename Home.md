@@ -1,22 +1,21 @@
-# Semantic Search for YouTube
 Authored by: Shaw Talebi
 
-## Summary
+# Summary
 
-## Background
+# Background
 
-## Data Engineering
-### Data Sources & Acquisition
-### Data Preparation
+# Data Engineering
+## Data Sources & Acquisition
+## Data Preparation
 
-## Search Development
-### Experiments
-### Evaluation Metrics
+# Search Development
+## Experiments
+## Evaluation Metrics
 
-## Implementation
-### Data Pipeline Automation
-### Search API
-### User Interface
+# Implementation
+## Data Pipeline Automation
+## Search API
+## User Interface
 
 ## Limitations & Future Works
 
