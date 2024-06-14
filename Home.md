@@ -23,7 +23,7 @@ Once the data were extracted, minimal pre-processing was applied to the text. Th
 1. Special character strings including: ['&#39;', '&amp;,' 'sha '] were replaced with natural language versions, i.e. ["'," "&," "Shaw "].
 2. Text data were stored in a structured format using the [polars](https://pola.rs/) Python library and saved to a parquet file. The data schema is given below.
 
-### Structure Text Data Schema
+#### Structured Text Data Schema
 | Field Name | Data Type  | Description                                         | Example                           |
 |------------|------------|-----------------------------------------------------|-----------------------------------|
 | video_id   | string     | A unique identifier for each video on YouTube.      | 03x2oYg9oME                       |
