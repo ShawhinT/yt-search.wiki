@@ -21,7 +21,7 @@ Steps:
 ## Data Preparation
 Once the data were extracted, minimal pre-processing was applied to the text. This consisted of the following two steps.
 1. Special character strings including: ['&#39;', '&amp;,' 'sha '] were replaced with natural language versions, i.e. ["'," "&," "Shaw "].
-2. Text data were stored in a structured format using the Polar Python library and saved to a parquet file. The data schema is given below.
+2. Text data were stored in a structured format using the [polars](https://pola.rs/) Python library and saved to a parquet file. The data schema is given below.
 
 ### Structure Text Data Schema
 | Field Name | Data Type  | Description                                         | Example                           |
