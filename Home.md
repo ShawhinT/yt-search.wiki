@@ -12,7 +12,7 @@ Recent innovations in large language models (LLMs) have enabled a fundamentally 
 
 # Data Engineering
 ## Data Sources & Acquisition
-The data for this project are primarily sourced from my YouTube channel, including video titles and transcripts. The [YouTube Data API](https://developers.google.com/youtube/v3) is used to fetch this information programmatically.
+The data for this project are primarily sourced from my YouTube channel. The [YouTube Data API](https://developers.google.com/youtube/v3) is used to fetch this information programmatically via Python.
 
 Steps:
 1. **YouTube Data API**: Used to fetch video data, including titles and video IDs.
