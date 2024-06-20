@@ -39,9 +39,9 @@ Once the data were extracted, minimal pre-processing was applied to the text. Th
 Machine learning (ML) projects use data to program computers. While this allows us to develop software that wouldn't be possible otherwise, it does not come for free. Namely, ML projects require significant experimentation to find which choice of system architecture and hyperparameters yield the best results.
 
 Toward that end, in this project, I compared the performance of different system configurations. Specifically, every possible combination of the following design choices was evaluated.
-- Embedding Model: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [multi-qa-distilbert-cos-v1](https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1), [multi-qa-mpnet-base-dot-v1](https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1)
-- Text used in search: video title, video transcript, or both
-- Distance/similarity metrics: ([sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.DistanceMetric.html)) euclidean, manhattan, chebyshev | (sentence-transformers) [cos_sim](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.cos_sim), [dot_score](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.dot_score)
+- **Embedding Model**: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [multi-qa-distilbert-cos-v1](https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1), [multi-qa-mpnet-base-dot-v1](https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1)
+- **Text used in search**: video title, video transcript, or both
+- **Distance/similarity metrics**: ([sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.DistanceMetric.html)) euclidean, manhattan, chebyshev | (sentence-transformers) [cos_sim](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.cos_sim), [dot_score](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.dot_score)
 
 This resulted in (3 models x 3 texts x 5 metrics =) 45 different system configurations.
 
@@ -53,9 +53,9 @@ The full dataset is available [here](https://github.com/ShawhinT/YouTube-Blog/bl
 ## Evaluation Metrics
 To compare the performance of different design choices, 3 evaluation metrics were used.
 
-1. Mean Ranking of Ground Truth: the mean ranking of the ground truth across all 65 evaluation dataset records.
-2. Number of times Ground Truth was the Top 1 Result: the total number of times the ground truth video ID was returned across all evaluation records.
-3. Number of times Ground Truth Appeared in the Top 3: the total number of times the ground truth video ID appeared in the top 3 search results across all evaluation records.
+1. **Mean Ranking of Ground Truth**: the mean ranking of the ground truth across all 65 evaluation dataset records.
+2. **Number of times Ground Truth was the Top 1 Result**: the total number of times the ground truth video ID was returned across all evaluation records.
+3. **Number of times Ground Truth Appeared in the Top 3**: the total number of times the ground truth video ID appeared in the top 3 search results across all evaluation records.
 
 Since no design choice dominated all others, i.e. Design A beat Design B in terms of metric 1 but Design B beat Design A in terms of metric 2, a final decision was a judgement call synthesizing all 3 evaluation metrics and taking into consideration computational complexity.
 
