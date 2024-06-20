@@ -57,7 +57,7 @@ To compare the performance of different design choices, 3 evaluation metrics wer
 2. **Number of times Ground Truth was the Top 1 Result**: the total number of times the ground truth video ID was returned across all evaluation records.
 3. **Number of times Ground Truth Appeared in the Top 3**: the total number of times the ground truth video ID appeared in the top 3 search results across all evaluation records.
 
-Since no design choice dominated all others, i.e. Design A beat Design B in terms of metric 1 but Design B beat Design A in terms of metric 2, a final decision was a judgement call synthesizing all 3 evaluation metrics and taking into consideration computational complexity.
+Since no design choice dominated all others, i.e., Design A beat Design B in terms of metric 1, but Design B beat Design A in terms of metric 2, the final decision was a judgment call synthesizing all 3 evaluation metrics and taking into consideration computational complexity (i.e., model size).
 
 #### Development Links
 - [Video Walkthrough](https://youtu.be/6qCrvlHRhcM?si=KniTxMu4AuVNCL3l)
@@ -86,7 +86,48 @@ GitHub Actions (GA) is a CI/CD (continuous integration, continuous delivery) pla
 - [Blog](https://towardsdatascience.com/automating-data-pipelines-with-python-github-actions-c19e2ef9ca90)
 
 ## Search API
+The semantic search function works by computing a distance metric between the embedding of the user's query and the embeddings for all video titles and transcripts in the Video Index. For this project, the Manhattan distance was used in the following way.
+
+$dist = Mannhattan(t_{query}, T_{title}) + Mannhattan(t_{query}, T_{transcript})$
+
+where, $Mannhattan(x,y)$ denotes the pairwise Mannhattan distance between 2 vectors $x$ and $y$. t_{query} is the embedding vector for the user's query. T_{title} is a matrix of embedding vectors for every title in the Video Index, and similarly, T_{trascript} is a matrix of embedding vectors for every transcript in the Video Index.
+
+Since user queries must be embedded on the fly, an API was created to convert user queries into search results, which can be passed back to the user interface. Creating the API consisted of 3 key steps.
+
+1. Inference API creation using FastAPI
+2. Containerizing API using Docker
+3. Deploying container on Google Cloud Platform (GCP) via the Cloud Run service. Container is continuously deployed from this [GitHub repo](https://github.com/ShawhinT/yt-search).
+
+This process is described in detail in this [blog post](https://medium.com/towards-data-science/how-to-deploy-ml-solutions-with-fastapi-docker-and-gcp-de1bb8bfc59a).
+
+#### Search API Links
+- [Blog post](https://medium.com/towards-data-science/how-to-deploy-ml-solutions-with-fastapi-docker-and-gcp-de1bb8bfc59a)
+- [Video Walkthrough (with AWS)](https://youtu.be/pJ_nCklQ65w?si=cSSFhIdBuz3bxC6_)
+- [Example Code](https://github.com/ShawhinT/deploy-api-example)
+
 ## User Interface
+The search API is connected to a simple search [user interface (UI)](https://huggingface.co/spaces/shawhin/yt-search-ui) built with Gradio and hosted on Hugging Face Spaces. 
+
+Here is what the final product looks like 👇
+
+![Semantic search UI hosted on HF Spaces](https://miro.medium.com/v2/resize:fit:640/format:webp/1*St0OCAxBpqORc95WDpq4Pg.gif)
+
+#### Search UI Links
+- [User interface](https://huggingface.co/spaces/shawhin/yt-search-ui)
+- [Code](https://huggingface.co/spaces/shawhin/yt-search-ui/tree/main)
+- [Video Walkthrough](https://youtu.be/6qCrvlHRhcM?si=4yMfdFC296TWM_7T)
 
 ## Limitations & Future Works
+
+While this proof of concept demonstrates the potential of a semantic search application, there are several opportunities for improvement.
+
+- **OpenAI Embeddings**: While open-source models provide a low-cost way to generate text embeddings, they may perform worse than larger models. This motivates experimenting with larger models such as OpenAI's embedding models, which may result in better search performance.
+- **Dimensionality Reduction**: The embedding model used represents text in a high-dimensional concept space. Since my YouTube videos cover only a tiny niche of topics (compared to all topics on the internet), far fewer dimensions may be sufficient to implement this search tool effectively. This would result in gains in terms of computational efficiency when computing pairwise distances and storing video embeddings.
+- **Indicator for Shorts**: The current data pipeline extracts information for both YouTube videos and shorts without a clear way to discern the two. Some users may prefer to search over full-length videos only, so future work should develop an algorithm to label content as video vs. short reliably.
+- **Transcript Summarization**: Full video transcripts may include content irrelevant to the key ideas of a particular video. Therefore, transcript summaries may provide an efficient distillation of video content, which could improve embedding representation and, thus, search.
+- **Sorting and Weighting by Recency and Popularity**: Relevance of video content to a user's query is not the only metric important for search. Other dimensions, such as video recency and popularity, also contribute to user preferences. Future work should explore incorporating these aspects to improve the user experience.
+- **Chunking Transcripts**: Generating text embeddings is inherently an aggregation process, i.e., arbitrary text is averaged into a single embedding vector. This can result in finer points being lost in the presence of larger concepts within a video. One way to avoid this issue is by chunking video transcripts to generate multiple embedding vectors for the same video, thus reducing the discrepancy between main ideas and finer points.
+- **Meta-tag Creation**: Sometimes users may want to filter videos based on meta-tags e.g. "data science", "LLM", "Entrepreneurship". Automatically generating meta-tags for videos would enable this functionality.
+- **Hybrid Search**: While semantic search improves some search tasks, it is not a cure-all. In some situations, keyword-based search performs better, e.g., searching for videos on a specific tool or technology. A hybrid search method may allow for the best of both worlds to be merged to provide a better overall search experience.
+- **Stop Word Removal**:
 
