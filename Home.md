@@ -12,11 +12,9 @@ Recent innovations in large language models (LLMs) have enabled a fundamentally 
 
 # Data Engineering
 ## Data Sources & Acquisition
-The data for this project are primarily sourced from my YouTube channel. The [YouTube Data API](https://developers.google.com/youtube/v3) is used to fetch this information programmatically via Python.
+The data for this project are primarily sourced from my YouTube channel. The [YouTube Data API](https://developers.google.com/youtube/v3) is used to fetch video IDs, date/time posted, and titles programmatically for every video (and short) on my YouTube channel.
 
-Steps:
-1. **YouTube Data API**: Used to fetch video data, including titles and video IDs.
-2. **Transcript Extraction**: Obtained using the [youtube-transcript-api](https://pypi.org/project/youtube-transcript-api/) Python library, which extracts captions from a YouTube video given its video ID.
+Video transcripts were then obtained using the [youtube-transcript-api](https://pypi.org/project/youtube-transcript-api/) Python library, which extracts captions from a YouTube video given its video ID.
 
 ## Data Preparation
 Once the data were extracted, minimal pre-processing was applied to the text. This consisted of the following two steps.
@@ -31,13 +29,62 @@ Once the data were extracted, minimal pre-processing was applied to the text. Th
 | title      | string     | The title of the YouTube video.                     | How to Manage Data Science Projects |
 | transcript | string     | Transcript of the YouTube video.                    | this video is part of a larger s... |
 
+#### Data Engineering Links:
+- [Video Walkthrough](https://youtu.be/OnIQrDiTtRM)
+- [Blog](https://towardsdatascience.com/how-to-build-data-pipelines-for-machine-learning-b97bbef050a5)
+- [Example code](https://github.com/ShawhinT/YouTube-Blog/tree/main/full-stack-data-science/data-engineering)
 
 # Search Development
 ## Experiments
+Machine learning (ML) projects use data to program computers. While this allows us to develop software that wouldn't be possible otherwise, it does not come for free. Namely, ML projects require significant experimentation to find which choice of system architecture and hyperparameters yield the best results.
+
+Toward that end, in this project, I compared the performance of different system configurations. Specifically, every possible combination of the following design choices was evaluated.
+- Embedding Model: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [multi-qa-distilbert-cos-v1](https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1), [multi-qa-mpnet-base-dot-v1](https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1)
+- Text used in search: video title, video transcript, or both
+- Distance/similarity metrics: ([sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.DistanceMetric.html)) euclidean, manhattan, chebyshev | (sentence-transformers) [cos_sim](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.cos_sim), [dot_score](https://www.sbert.net/docs/package_reference/util.html#sentence_transformers.util.dot_score)
+
+This resulted in (3 models x 3 texts x 5 metrics =) 45 different system configurations.
+
+## Evaluation Dataset
+An evaluation dataset was developed to assess the performance of different design choices. This consisted of 65 "ground truth" query-video ID pairs. Records for this dataset were generated manually using video key words or commonly asked question from video comments.
+
+The full dataset is available [here](https://github.com/ShawhinT/YouTube-Blog/blob/main/full-stack-data-science/data-science/data/eval-raw.csv).
+
 ## Evaluation Metrics
+To compare the performance of different design choices, 3 evaluation metrics were used.
+
+1. Mean Ranking of Ground Truth: the mean ranking of the ground truth across all 65 evaluation dataset records.
+2. Number of times Ground Truth was the Top 1 Result: the total number of times the ground truth video ID was returned across all evaluation records.
+3. Number of times Ground Truth Appeared in the Top 3: the total number of times the ground truth video ID appeared in the top 3 search results across all evaluation records.
+
+Since no design choice dominated all others, i.e. Design A beat Design B in terms of metric 1 but Design B beat Design A in terms of metric 2, a final decision was a judgement call synthesizing all 3 evaluation metrics and taking into consideration computational complexity.
+
+#### Search Development Links:
+- [Video Walkthrough](https://youtu.be/6qCrvlHRhcM?si=KniTxMu4AuVNCL3l)
+- [Example code](https://github.com/ShawhinT/YouTube-Blog/tree/main/full-stack-data-science/data-science)
 
 # Implementation
 ## Data Pipeline Automation
+After making a final choice for the text embedding model, a production data pipeline was implemented using Python and GitHub Actions. The pipeline consists of four key steps.
+
+1. **Extract Video IDs**: Unique video IDs are extracted from my YouTube channel for every video (and short). Saved to app/data/video-ids.parquet
+2. **Extract Transcriptions**: Video transcripts are extracted using the [youtube-transcript-api](https://pypi.org/project/youtube-transcript-api/) Python library. Saved to app/data/video-transcripts.parquet
+3. **Transform Data**: special strings are replaced, and proper datatypes are set. Overwrites app/data/video-transcripts.parquet file
+4. **Generate Text Embeddings**: Video titles and transcripts are passed into the [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) text embedding model.  Saved to app/data/video-index.parquet
+
+The embedding model converts arbitrary text into a 384-dimensional vector. Each element of this vector is stored as an additional column in the structured dataset described [above](#Structured-Text-Data-Schema). In other words, 768 columns are added to the dataset corresponding to the video title and transcript embeddings. This resulting dataset is called the Video Index.
+
+### GitHub Actions
+Since I am actively uploading new videos to YouTube, it is important for the Video Index to update dynamically as new videos are posted. This process was implemented using GitHub Actions.
+
+GitHub Actions (GA) is a CI/CD (continuous integration, continuous delivery) platform, which is a fancy way of saying it helps you automate software testing and updating. The biggest upside of using GA is GitHub provides free computing to run actions for public repositories, which is great for poor developers (like me) and simple proof-of-concept projects.
+
+#### Data Pipeline Links
+- [GA workflow script](https://github.com/ShawhinT/yt-search/blob/main/.github/workflows/data-pipeline.yml)
+- [Data pipeline Python Code](https://github.com/ShawhinT/yt-search/tree/main/data_pipeline)
+- [Video Walkthrough](https://youtu.be/wJ794jLP2Tw?si=xIAcl0yHF5rLa_V3)
+- [Blog](https://towardsdatascience.com/automating-data-pipelines-with-python-github-actions-c19e2ef9ca90)
+
 ## Search API
 ## User Interface
 
