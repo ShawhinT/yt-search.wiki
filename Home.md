@@ -34,7 +34,7 @@ Once the data were extracted, minimal pre-processing was applied to the text. Th
 - [Blog](https://towardsdatascience.com/how-to-build-data-pipelines-for-machine-learning-b97bbef050a5)
 - [Example code](https://github.com/ShawhinT/YouTube-Blog/tree/main/full-stack-data-science/data-engineering)
 
-# Search Development
+# Development
 ## Experiments
 Machine learning (ML) projects use data to program computers. While this allows us to develop software that wouldn't be possible otherwise, it does not come for free. Namely, ML projects require significant experimentation to find which choice of system architecture and hyperparameters yield the best results.
 
