@@ -29,7 +29,7 @@ Once the data were extracted, minimal pre-processing was applied to the text. Th
 | title      | string     | The title of the YouTube video.                     | How to Manage Data Science Projects |
 | transcript | string     | Transcript of the YouTube video.                    | this video is part of a larger s... |
 
-#### Data Engineering Links:
+#### Data Engineering Links
 - [Video Walkthrough](https://youtu.be/OnIQrDiTtRM)
 - [Blog](https://towardsdatascience.com/how-to-build-data-pipelines-for-machine-learning-b97bbef050a5)
 - [Example code](https://github.com/ShawhinT/YouTube-Blog/tree/main/full-stack-data-science/data-engineering)
@@ -59,7 +59,7 @@ To compare the performance of different design choices, 3 evaluation metrics wer
 
 Since no design choice dominated all others, i.e. Design A beat Design B in terms of metric 1 but Design B beat Design A in terms of metric 2, a final decision was a judgement call synthesizing all 3 evaluation metrics and taking into consideration computational complexity.
 
-#### Search Development Links:
+#### Development Links
 - [Video Walkthrough](https://youtu.be/6qCrvlHRhcM?si=KniTxMu4AuVNCL3l)
 - [Example code](https://github.com/ShawhinT/YouTube-Blog/tree/main/full-stack-data-science/data-science)
 
