@@ -119,7 +119,7 @@ Here is what the final product looks like 👇
 
 ## Limitations & Future Works
 
-While this proof of concept demonstrates the potential of a semantic search application, there are several opportunities for improvement.
+While this prototype demonstrates the potential of a semantic search application, there are several opportunities for improvement.
 
 - **OpenAI Embeddings**: While open-source models provide a low-cost way to generate text embeddings, they may perform worse than larger models. This motivates experimenting with larger models, such as OpenAI's embedding models, which may result in better search performance.
 
