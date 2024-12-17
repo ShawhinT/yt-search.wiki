@@ -1,7 +1,7 @@
 Authored by: Shaw Talebi
 
 # Summary
-This project implements a proof-of-concept semantic search application for my [YouTube channel](https://www.youtube.com/@ShawhinTalebi). The goal is to enhance the user experience by allowing users to search for videos using natural language queries, returning relevant video content based on the semantic meaning of the query rather than just keyword matching.
+This project implements a proof-of-value semantic search application for my [YouTube channel](https://www.youtube.com/@ShawhinTalebi). The goal is to enhance the user experience by allowing users to search for videos using natural language queries, returning relevant video content based on the semantic meaning of the query rather than just keyword matching.
 
 Additionally, this work is meant to serve as an instructive example of how to implement a data science project end-to-end. Toward this end, a video and blog series walking through key project stages are available on [YouTube](https://youtube.com/playlist?list=PLz-ep5RbHosWmAt-AMK0MBgh3GeSvbCmL&si=ae164n1AFlhGhbqB) and [Medium](https://shawhin.medium.com/list/full-stack-data-science-f0910c75d006), respectively.
 
